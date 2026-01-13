@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Swan Fashion</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+    <!-- Navbar (Simplified for Checkout) -->
+    <header>
+        <div class="logo">
+            <h1>Swan</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Back to Shopping</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="checkout-steps">
+        <div class="step completed"><i class="fa-solid fa-bag-shopping"></i> Bag</div>
+        <div class="line active"></div>
+        <div class="step active"><i class="fa-solid fa-truck-fast"></i> Delivery</div>
+        <div class="line"></div>
+        <div class="step"><i class="fa-regular fa-credit-card"></i> Payment</div>
+    </div>
+
+    <div class="checkout-container">
+        <h1>Checkout</h1>
+
+        <div class="checkout-layout">
+            <!-- Left Column: Shipping Details -->
+            <div class="shipping-section">
+                <h2>Shipping Address</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required placeholder="123 Fashion St, Area">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required placeholder="Mumbai">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">Zip Code</label>
+                            <input type="text" id="zip" required placeholder="400001">
+                        </div>
+                    </div>
+                    <div class="payment-section">
+                        <h2><i class="fa-solid fa-wallet"></i> Payment Method</h2>
+                        <div class="payment-options">
+                            <div class="payment-option selected" onclick="selectPayment('card')" id="opt-card">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <span>Card</span>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('upi')" id="opt-upi">
+                                <i class="fa-brands fa-google-pay"></i>
+                                <span>UPI</span>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('cod')" id="opt-cod">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                                <span>COD</span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Payment Fields -->
+                        <div id="payment-details-container">
+                            <!-- Card Details (Default) -->
+                            <div id="card-details" class="payment-details-box">
+                                <label>Card Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-credit-card"></i>
+                                    <input type="text" placeholder="0000 0000 0000 0000">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Expiry</label>
+                                        <input type="text" placeholder="MM/YY">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="password" placeholder="123">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- UPI Details -->
+                            <div id="upi-details" class="payment-details-box hidden">
+                                <label>UPI ID</label>
+                                <input type="text" placeholder="username@oksbi">
+                                <p class="small-text">Or scan QR code on next step</p>
+                            </div>
+
+                            <!-- COD Details -->
+                            <div id="cod-details" class="payment-details-box hidden">
+                                <p><i class="fa-solid fa-circle-info"></i> Pay cash when your order is delivered.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="place-order-btn">
+                        <i class="fa-solid fa-lock"></i> Pay Securely & Place Order
+                    </button>
+                    <p class="trust-badge"><i class="fa-solid fa-shield-halved"></i> 100% Secure Transaction</p>
+                </form>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div id="order-items" class="order-items-list">
+                    <!-- Items injected here by JS -->
+                </div>
+
+                <div class="pricing-breakdown">
+                    <div class="price-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">₹0</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Tax (5%)</span>
+                        <span id="summary-tax">₹0</span>
+                    </div>
+                    <div class="price-row total-row">
+                        <span>Total</span>
+                        <span id="summary-total">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Overlay -->
+    <div id="processing-overlay" class="hidden">
+        <div class="spinner"></div>
+        <h2>Processing Payment...</h2>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+
+</html>

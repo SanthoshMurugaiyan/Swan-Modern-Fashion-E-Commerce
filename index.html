@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swan</title>
+    <link rel="icon" href="swan-favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="swan-logo.png" alt="Swan Logo" class="logo-img">
+            <h1>Sωαη</h1>
+        </div>
+        <div class="search-bar-container">
+            <input class="search-input" type="text" placeholder="Search for products...">
+            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./login.html">Login</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+        </div>
+
+    </header>
+    <div id="menuoption">
+        <a href="#01"><i class="fa-solid fa-person-dress"></i> Women's Fashion</a>
+        <a href="#02"><i class="fa-solid fa-shirt"></i> Men's Fashion</a>
+        <a href="#03"><i class="fa-solid fa-gem"></i> Women's Accessories</a>
+        <a href="#04"><i class="fa-solid fa-clock"></i> Men's Watches</a>
+        <a href="#05"><i class="fa-solid fa-child"></i> Kid's Wear</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <a href="https://www.flipkart.com/" class="btn">Start Shopping</a>
+        </div>
+
+    </section>
+
+
+    <!-- Featured Products -->
+    <section class="products">
+        <h2 id="01">Women's Fashion's</h2>
+        <div class="product-grid" id="women-grid">
+            <!-- Dynamic Content -->
+        </div>
+    </section>
+
+    <!-- mens offer -->
+    <div class="offer">
+        <img src="https://cmsimages.shoppersstop.com/Eoss_salestrip_web_d824f4d4c7/Eoss_salestrip_web_d824f4d4c7.jpg"
+            alt="">
+    </div>
+
+
+    <section class="products">
+        <h2 id="02">Men's Fashion's</h2>
+        <div class="product-grid" id="men-grid">
+            <!-- Dynamic Content -->
+        </div>
+    </section>
+
+    <!-- womens accesories -->
+    <div class="offer2">
+        <img src="https://cmsimages.shoppersstop.com/ssale25_strip_web_bc699111f8/ssale25_strip_web_bc699111f8.png"
+            alt="">
+    </div>
+
+    <section class="products">
+        <h2 id="03"> Women's Accesories</h2>
+        <div class="product-grid" id="accessories-grid">
+            <!-- Dynamic Content -->
+        </div>
+    </section>
+
+    <!-- men's watch -->
+    <div class="offer3">
+        <img src="https://cmsimages.shoppersstop.com/Strips_web_eaab020631/Strips_web_eaab020631.gif" alt="">
+    </div>
+    <section class="products">
+        <h2 id="04"> Men's Watchs</h2>
+        <div class="product-grid" id="watches-grid">
+            <!-- Dynamic Content -->
+        </div>
+    </section>
+
+    <div class="offer4">
+        <img src="https://cmsimages.shoppersstop.com/explore_strip_web_7b548ac50d/explore_strip_web_7b548ac50d.png"
+            alt="">
+    </div>
+    <section class="products">
+        <h2 id="05">Girls Kid's Wear</h2>
+        <div class="product-grid" id="girls-grid">
+            <!-- Dynamic Content -->
+        </div>
+    </section>
+
+    <section class="products">
+        <h2 id="06">Boys Kid's Wear</h2>
+        <div class="product-grid" id="boys-grid">
+            <!-- Dynamic Content -->
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Col 1: Brand & Social -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="footer-logo.png" alt="Swan Logo" style="height: 40px; margin-right: 10px;">
+                    <h2>Swan</h2>
+                </div>
+                <p>Redefining modern elegance. We bring you the finest collection of fashion that speaks to your style
+                    and soul.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#01">Shop Men</a></li>
+                    <li><a href="index.html#02">Shop Women</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="login.html">Login / Register</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Customer Care -->
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Newsletter -->
+            <div class="footer-col">
+                <h3>Stay in the Loop</h3>
+                <p>Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Swan Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be injected here -->
+            </div>
+            <div class="cart-total">
+                <h3>Total: ₹<span id="cart-total-amount">0.00</span></h3>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Buy</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Item added to cart!</div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content product-modal-content">
+            <span class="close-btn" onclick="closeProductModal()">&times;</span>
+            <div class="product-details-container">
+                <img id="modal-img" src="" alt="Product Image">
+                <div class="modal-info">
+                    <h2 id="modal-title">Product Name</h2>
+                    <p id="modal-price" class="price">₹0</p>
+                    <p id="modal-desc" class="description">This is a premium quality product from Swan. Crafted with
+                        care and designed for the modern lifestyle.</p>
+                    <button class="btn modal-add-btn" onclick="addToCartFromModal()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

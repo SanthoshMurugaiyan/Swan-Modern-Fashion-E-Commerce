@@ -1,0 +1,429 @@
+/* Checkout Page Specific Styles */
+
+/* Layout & Container */
+.checkout-container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    /* Account for fixed header */
+    padding: 0 20px;
+    color: var(--text-color);
+}
+
+.checkout-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+}
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Shipping Section */
+.shipping-section {
+    background: var(--bg-color-light);
+    /* Assuming this var exists, else fallback will be needed */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    background-color: var(--bg-color);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.shipping-section h2,
+.order-summary h2 {
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Order Summary Section */
+.order-summary {
+    background: var(--bg-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.order-items-list {
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.item-info h4 {
+    margin: 0 0 5px;
+    font-size: 0.95rem;
+}
+
+.item-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Pricing Breakdown */
+.pricing-breakdown {
+    border-top: 2px solid #eee;
+    padding-top: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.total-row {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    color: var(--primary-color);
+}
+
+/* Place Order Button */
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #ff6f61, #ff9a44);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-top: 20px;
+}
+
+.place-order-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 111, 97, 0.4);
+}
+
+/* Processing Overlay */
+.hidden {
+    display: none !important;
+}
+
+#processing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.spinner {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--accent-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Dark Mode Adjustments */
+body.dark-mode .shipping-section,
+body.dark-mode .order-summary,
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border-color: #333;
+}
+
+body.dark-mode .summary-item {
+    border-bottom-color: #333;
+}
+
+body.dark-mode .pricing-breakdown {
+    border-top-color: #333;
+}
+
+/* --- New checkout.css additions --- */
+
+/* Checkout Steps */
+.checkout-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px auto 50px;
+    max-width: 600px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.step.active {
+    color: var(--primary-color);
+}
+
+.step.completed {
+    color: var(--accent-color);
+}
+
+.line {
+    flex: 1;
+    height: 2px;
+    background: #eee;
+    margin: 0 15px;
+}
+
+.line.active {
+    background: var(--accent-color);
+}
+
+/* Payment Section Styling */
+.payment-section h2 {
+    margin-top: 30px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.payment-option {
+    border: 2px solid #eee;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-option:hover {
+    border-color: #ccc;
+    background: #f9f9f9;
+}
+
+.payment-option.selected {
+    border-color: var(--accent-color);
+    background: #fff5f2;
+    /* Light accent tint */
+    color: var(--accent-color);
+}
+
+body.dark-mode .payment-option.selected {
+    background: #2a2a2a;
+}
+
+.payment-option i {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.payment-option span {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Dynamic Payment Details */
+.payment-details-box {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.input-with-icon {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.input-with-icon input {
+    padding-left: 45px;
+    /* Space for icon */
+}
+
+.small-text {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Trust Badge */
+.trust-badge {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+body.dark-mode .payment-option {
+    border-color: #444;
+    background: #222;
+}
+
+body.dark-mode .step {
+    color: #555;
+}
+
+body.dark-mode .step.active {
+    color: #fff;
+}
+
+
+/* Mobile Refinements */
+@media (max-width: 768px) {
+
+    /* 1. Use tighter spacing on mobile */
+    .checkout-container {
+        margin-top: 80px;
+        /* Pull it up a bit */
+        padding: 0 15px;
+        /* Reduced from 20px */
+    }
+
+    .checkout-steps {
+        margin: 15px 15px 25px;
+        /* Reduced margin */
+        font-size: 0.8rem;
+    }
+
+    .checkout-container h1 {
+        font-size: 2rem;
+        /* Smaller heading */
+        margin-bottom: 20px;
+    }
+
+    .checkout-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .order-summary {
+        order: -1;
+        position: static;
+        margin-bottom: 20px;
+    }
+
+    /* 2. Colorful Swan Logo on Mobile */
+    header .logo h1 {
+        background: linear-gradient(45deg, #ff6f61, #ff9a44, #d147a3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+    }
+}
